@@ -6,26 +6,26 @@ The base class is ARObject, which comes with methods predefined to make its use 
 
 Methods defined for ARObject:
 ---
-> @classmethod  
-cls.get(**params) -> cls()
+`@classmethod`  
+`cls.get(**params) -> cls()`
 
 Retrieves one object (cursor.fetchone()) from the table where all params evaluate true (sql 'and' chaining). Returns an object of the class it was called upon instantiated with the query result.  
 params: row_name=value
 
-> @classmethod  
-cls.get_all(sort_by=None, **params) -> [cls()]
+`@classmethod`  
+`cls.get_all(sort_by=None, **params) -> [cls()]`
 
-Retrieves all objects matching the params, optionally sorted by the parameter sort_by, as a list of objects of the class it was called on.
+Retrieves all objects matching the `params`, optionally sorted by the parameter `sort_by`, as a list of objects of the class it was called on.
 
-> @classmethod  
-cls.get_many(range_, sort_by=None, **params) -> [cls()]
+`@classmethod`  
+`cls.get_many(range_, sort_by=None, **params) -> [cls()]`
 
-Retrieves range_ many objects, optionally sorted by sort_by, matching all params as a list of objects of the class it was called on.
+Retrieves `range_` many objects, optionally sorted by `sort_by`, matching all `params` as a list of objects of the class it was called on.
 
 Use of your own tables and ARObjects:
 ---
 
-Write you own class inheriting from ARObject and define the __init__ method such that its arguments are the column names of the corresponding database table. Assign each of these parameters to an attribute of the object with the same name.
-Overwrite the class attribute _table with the name of the corresponding table in the database.
+Write you own class inheriting from ARObject and define the `__init__` method such that its arguments are the column names of the corresponding database table. Assign each of these parameters to an attribute of the object with the same name.
+Overwrite the class attribute `_table` with the name of the corresponding table in the database.
 
-If you want the primary key to be automatically generated (AUTO_INCREMENT), assign a default. (The default should be a value that is prohibited for that column, such as None, for NOT NULL columns, or negative numbers for UNSIGNED columns.)
+If you want the primary key to be automatically generated (`AUTO_INCREMENT`), assign a default. (The default should be a value that is prohibited for that column, such as None, for `NOT NULL` columns, or negative numbers for `UNSIGNED` columns.)
