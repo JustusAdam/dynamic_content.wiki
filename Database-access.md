@@ -22,6 +22,11 @@ Retrieves all objects matching the `params`, optionally sorted by the parameter 
 
 Retrieves `range_` many objects, optionally sorted by `sort_by`, matching all `params` as a list of objects of the class it was called on.
 
+`self.save(**descriptors) -> None`
+
+Saves the current values for the object in the database. This method try to determine wether the object already exists in the database and either update or insert accordingly. If you want more control you can specifically call `self.update()` or `self.insert()`.  
+`descriptors` are optional, if they are specified it will update all rows matching `descriptors` with the current values of the object.
+
 Use of your own tables and ARObjects:
 ---
 
