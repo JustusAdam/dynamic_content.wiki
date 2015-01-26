@@ -14,6 +14,13 @@
     - [Path parameters](#path-parameters)
     - [Queries](#queries)
     - [Example](#example)
+    - [Known Options](#known-options)
+    - [Implementation details](#implementation-details)
+- [Structure](#structure)
+    - [Common Signature](#common-signature)
+        - [Common signature features](#common-signature-features)
+        - [Additional features](#additional-features)
+        - [Argument ordering rules](argument-ordering-rules)
 
 
 # How it operates
