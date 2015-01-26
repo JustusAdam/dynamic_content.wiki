@@ -36,7 +36,7 @@ def controller_function(
 ### Parameters
 
 Name | Type | default | Function
--|
+-----|------|---------|----------
 value | str, set[str] | no default | paths that this controller function handles
 method | str, set[str] | 'get' | types of request methods this controller function handles
 headers | str, set[str] | None | special headers a request must have to be handled by this controller (None=no special headers) (does not work yet)
@@ -60,7 +60,7 @@ Path parameters have to be an entire path section aka `/some/{str}/hello`, there
 Your controller function can express its desire to accept a query in three different ways. Depending on the type of the argument supplied to `query=` in the decorator.
 
 Type | Effect | value type (when calling the controller) | argument type (when calling the controller)
--|
+-----|--------|------------------------------------------|----------------------------------------------
 bool | toggles whether to supply the (full) query to the controller function | `dict[str, list]` | positional
 iterable[str] | names of arguments to filter the query for | `list, list, ...` | keyword argument, (argument names are the names in the supplied iterable)
 dict[str, str] | keys are names to filter the query for | `list, list, ...` | keyword argument, (argument names are the corresponding dict values)
@@ -122,4 +122,4 @@ def _controller_function(
 
 Any function that handles a view requires a specific signature.  
 
-More coming soon
+When
