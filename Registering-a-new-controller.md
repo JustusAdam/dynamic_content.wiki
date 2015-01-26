@@ -179,7 +179,7 @@ def controller_f(dc_obj):
 ### Common signature features
 - unless `no_context=True` is set in the controller options every controller function is being called with an instance of dyc.util.structures.DynamicContent matching the request as the first argument.
 - unless a decorator is used to change the return outside of the controller itself, the return should be the name of the view/template that will be used.  
-    The '.html' can be omitted in the view name, it'll automatically get added by the formatter.
+    The '.html' can be omitted in the view name, it'll automatically get added by the formatter.  
     Decorators changing the return are for example:  
     `dyc.core.mvc.decorator.json_return`,  
     `dyc.modules.node.make_node`  
