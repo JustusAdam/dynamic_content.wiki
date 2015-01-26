@@ -6,7 +6,7 @@
 
 # How it operates
 
-Websites in dynamic_content are created using a html template, also called 'view' and a function called the controller function or controller method which supplies the dynamic context/values for the template parser.
+Websites in dynamic_content are created using a html template, also called 'view' and a function called the controller function or controller method which supplies context/values for the template parser.
 
 The frameworks backbone data structure called 'DynamicContent' glues these two together.
 
