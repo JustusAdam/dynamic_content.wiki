@@ -116,7 +116,7 @@ no_context | bool | dyc.application.app.Application | False
 With the following efects:
 - **anti_csrf**: en/disable csrf checking for requests to this path
 - **require_ssl**: forces ssl encryption on requests to this path, if ssl is enabled in settings
-_ **no_context**: if True the context (DynamicContent) object argument is omitted when calling the controller
+- **no_context**: if True the context (DynamicContent) object argument is omitted when calling the controller
 
 
 ### Implementation details
