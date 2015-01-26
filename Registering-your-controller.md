@@ -33,6 +33,8 @@ def controller_function(
     ):
 ```
 
+**Important**: Usually this decorator is (has to be) the top-most decorator that is applied to the function since decorators resolve inside out, meaning any decorator applied above the `@controller_function` decorator has no effect on the in/output when the framework calls controller function.
+
 ### Parameters
 
 Name | Type | default | Function
@@ -103,23 +105,33 @@ class MyController(object):
 
 ### Implementation details
 
-The actual signature of the decorator is obscured, since it is only a partially applied function. The real decorator is called `_controller_function`/`_controller_method` and additionally takes a type as a first argument.
-An instance of that type is registered with the pathmapper when the decorator registers the controller.
+1. The actual signature of the decorator is obscured, since it is only a partially applied function. The real decorator is called `_controller_function`/`_controller_method` and additionally takes a type as a first argument.
+    An instance of that type is registered with the pathmapper when the decorator registers the controller.
 
-```python
-def _controller_function(
-    class_,
-    value,
-    *,
-    method=dchttp.RequestMethods.GET,
-    headers=None,
-    query=False,
-    **options
-    ):
-```
+    ```python
+    def _controller_function(
+        class_,
+        value,
+        *,
+        method=dchttp.RequestMethods.GET,
+        headers=None,
+        query=False,
+        **options
+        ):
+    ```
+* `@controller_method` does not return the original function but rather a callable instance of dyc.core.mvc.decorator.ControllerFunction.
 
 ## Structure
 
-Any function that handles a view requires a specific signature.  
+Any function that handles a view requires a specific signature that depends on the options chosen in the decorator.
 
-When
+### Common Signature
+
+Any normal controller function has the following base signature:
+
+```python
+@controller_function(**options)
+def controller_f(dc_obj, *args, **kwargs):
+    dc_obj # instance of dyc.util.structures.DynamicContent
+    return "" # view name
+```
