@@ -4,6 +4,18 @@
 - If you're using a method use `@controller_class` on the class and `@controller_method(value, method, headers, query, **options)` on the method (otherwise works like `@controller_function`)
 - Let the function return the name of the view to use.
 
+# Index
+
+- [TLDR](#tldr)
+- [How it operates](#how-it-operates)
+- [The decorator](#the-decorator)
+    - [Name and location](#name-and-location)
+    - [Parameters](#parameters)
+    - [Path parameters](#path-parameters)
+    - [Queries](#queries)
+    - [Example](#example)
+
+
 # How it operates
 
 Websites in dynamic_content are created using a html template, also called 'view' and a function called the controller function or controller method which supplies context/values for the template parser.
@@ -24,7 +36,7 @@ The decorator is located in the package `dyc.core.mvc(.decorator)`.
 
 This decorator then has to be supplied with configuration information. Which pages that this controller wished to handle and how it is to be handled.
 
-**Important**: Usually this decorator is (has to be) the top-most decorator that is applied to the function since decorators resolve inside out, meaning any decorator applied above the `@controller_function` decorator has no effect on the in/output when the framework calls controller function.
+**Important**: Usually this decorator is (has to be) the top-most decorator that is applied to the function since decorators resolve inside out, meaning any decorator applied above the `@controller_function` decorator has no effect on the in/output when the framework calls the controller function.
 
 More that one of these decorators can be applied to the same function.
 
