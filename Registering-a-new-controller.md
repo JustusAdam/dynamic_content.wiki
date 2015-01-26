@@ -20,22 +20,24 @@ The decorator is located in the package `dyc.core.mvc(.decorator)`.
 
 This decorator then has to be supplied with configuration information. Which pages that this controller wished to handle and how it is to be handled.
 
+**Important**: Usually this decorator is (has to be) the top-most decorator that is applied to the function since decorators resolve inside out, meaning any decorator applied above the `@controller_function` decorator has no effect on the in/output when the framework calls controller function.
+
+More that one of these decorators can be applied to the same function.
+
+### Parameters
+
 The full function signature is (the same signature applies to `controller_method`):
 
 ```python
 def controller_function(
-    value,
-    *,
-    method=dchttp.RequestMethods.GET,
-    headers=None,
-    query=False,
-    **options
-    ):
+value,
+*,
+method=dchttp.RequestMethods.GET,
+headers=None,
+query=False,
+**options
+):
 ```
-
-**Important**: Usually this decorator is (has to be) the top-most decorator that is applied to the function since decorators resolve inside out, meaning any decorator applied above the `@controller_function` decorator has no effect on the in/output when the framework calls controller function.
-
-### Parameters
 
 Name | Type | default | Function
 -----|------|---------|----------
@@ -95,13 +97,27 @@ class MyController(object):
         method=dchttp.RequestMethods.POST, # lets handle some post requests
         query=['city', 'street'],
         anti_csrf=False, # one of the **options, this one turns csrf checking off
-        force_ssl=True # another **option, this one will force ssl, if available
+        require_ssl=True # another **option, this one will force ssl, if available
     )
     def my_method(self, dc_obj, path_arg, city, street):
         # do stuff
         return ':redirect:/somewhere'
 
 ```
+
+### Known Options
+
+Name | Expected type | Used by | Default
+-----|---------------|---------|--------
+anti_csrf | bool | dyc.middleware.csrf.AntiCSRFMiddleware | True
+require_ssl | bool | dyc.middleware.ssl.ConditionalSSLRedirect | False
+no_context | bool | dyc.application.app.Application | False
+
+With the following efects:
+- **anti_csrf**: en/disable csrf checking for requests to this path
+- **require_ssl**: forces ssl encryption on requests to this path, if ssl is enabled in settings
+_ **no_context**: if True the context (DynamicContent) object argument is omitted when calling the controller
+
 
 ### Implementation details
 
@@ -135,3 +151,11 @@ def controller_f(dc_obj, *args, **kwargs):
     dc_obj # instance of dyc.util.structures.DynamicContent
     return "" # view name
 ```
+
+Common signature features:
+- unless `no_context=True` is set in the controller options every controller function is being called with an instance of dyc.util.structures.DynamicContent matching the request as the first argument.
+- unless a decorator is used to change the return outside of the controller itself, the return should be the name of the view/template that will be used.  
+    The '.html' can be omitted in the view name, it'll automatically get added by the formatter.
+    Decorators changing the return are for example:
+    `dyc.core.mvc.decorator.json_return`,
+    `dyc.modules.node.make_node`
