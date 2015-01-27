@@ -137,6 +137,7 @@ require_ssl | bool | dyc.middleware.ssl.ConditionalSSLRedirect | False
 no_context | bool | dyc.application.app.Application | False
 json_output | bool | dyc.middleware.rest.JSONTransform | False
 theme | bool, str | dyc.modules.theming.Middleware | False
+breadcrumbs | bool | dyc.modules.theming.Middleware | False
 
 With the following efects:
 - **anti_csrf**: en/disable csrf checking for requests to this path
@@ -144,10 +145,11 @@ With the following efects:
 - **no_context**: if True the context (DynamicContent) object argument is omitted when calling the controller  
     Please note that some decorators, such as `dyc.modules.users.decorator.authorize` still required the DynamicContent object
 - **json_output**: if True the middleware will compile what you returned as view into a json object and wrap it in a valid dchttp.response.Response object
-- **theme** :
+- **theme**:
     - True: themes the view (with default theme from settings.DEFAULT_THEME)
     - False: does not theme the view
     - str: themes the view (with the theme name provided as default theme)
+- **breadcrumbs**: if True attaches rendered breadcrumbs to context
 
 
 ## Implementation details

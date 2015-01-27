@@ -1,5 +1,14 @@
 # TLDR
 
+- either
+    - attach `@theme(default_theme_name)` decorator to your controller function
+    - or set the `theme` handler option to True or the theme name
+    to enable theming.
+- either
+    - attach `@breadcrumbs` to your controller function
+    - or set `bradcrumbs` handler option to True
+    to get the `breadcrumbs` variable in the template
+
 # Index
 
 - [TLDR](#tldr)
@@ -11,8 +20,15 @@
         - [Decorator](#decorator)
         - [Middleware](#middleware)
     - [Assigning themes to views](#assigning-themes-to-views)
-    - [theming as a dependency](#theming-as-a-dependency)
+    - [theme as a dependency](#theme-as-a-dependency)
 - [Breadcrumbs](#breadcrumbs)
+    - [Enabling breadcrumbs](#enabling-breadcrumbs)
+        - [Decorator](#decorator2)
+        - [Middleware](#middleware2)
+    - [Usage in template](#usage-in-template)
+    - [Output details](#output-details)
+
+
 
 
 # Package
@@ -79,8 +95,56 @@ Inside a controller function that has been decorated with `@theme()` you can set
 
 Alternatively/Additionally you can provide a `default_theme` to the `@theme()` decorator, which will automatically set the `'theme'` key of the `config` dict, provided it has not been set already.
 
-## theming as a dependency
+## theme as a dependency
 
 You can use the theme_config for your own decorator, middleware or whatever. Simply call `theming.theme_dc_obj` with the `DynamicContent` istance as single argument. This is equivalent to the function being previously decorated with `@theming.theme()`. `theme_dc_obj` is a lazy function, it won't compile any theme information again if the `DynamicContent.config` dict already as a key `'theme_config'`.
 
 # Breadcrumbs
+
+You can use this part of the package to attach whats called breadcrumbs to your context, which you can then use in the template with the `breadcrumbs` key.
+
+Breadcrumbs are essentially links to parent pages. Currently these are obtained by simply splitting the request url in sections and rendering a series of links to each section.
+
+## Enabling breadcrumbs
+
+### Decorator
+
+As with the theme, there is a decorator which can be used to enable breadcrumbs, and it is very imaginatively called `@breadcrumbs`.
+
+The `@breadcrumbs` decorator does not require any arguments and can be used on basically any controller function.
+
+```py
+from dyc.modules import theming
+@mvc.controller_function(...)
+@theming.breadcrumbs # <- there it is
+def my_function(...):
+    pass
+```
+
+### Middleware
+
+Again, like the theme, there's another way of adding breadcrumbs to your context, a handler option.
+
+Simply set the `breadcrumbs` handler option to True and a subsequent middleware will take care of adding breadcrumbs to the context for you.
+
+*Note: non-bool values for the `breadcrumbs` option are ignored*
+
+```py
+from dyc.modules import theming
+@mvc.controller_function(
+    ...
+    breadcrumbs=True
+)
+def my_function(...):
+    pass
+```
+
+## Usage in template
+
+Simply `echo` or `print` the `breadcrumbs` variable.
+
+## Output details
+
+The `breadcrumbs` variable in the template will contain a `dyc.util.structures.InvisibleList`, which inherits from the builtin list with the only difference being, that when converted to a string (InvisibleList.__str__) will just return the concatenated string representations of its elements.
+
+The elements of said list are instances of `dyc.util.html.A` and `dyc.util.html.ContainerElement` for the separator. This allows for easy access to the actual 'href' attributes so you can render you breadcrumbs in a different/custom way.
