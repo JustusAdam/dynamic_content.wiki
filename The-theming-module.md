@@ -19,12 +19,13 @@
     - [Enable theming](#enable-theming)
         - [Decorator](#decorator)
         - [Middleware](#middleware)
+        - [Attach function](#attach-function-1)
     - [Assigning themes to views](#assigning-themes-to-views)
-    - [theme as a dependency](#theme-as-a-dependency)
 - [Breadcrumbs](#breadcrumbs)
     - [Enabling breadcrumbs](#enabling-breadcrumbs)
         - [Decorator](#decorator-1)
         - [Middleware](#middleware-1)
+        - [Attach function](#attach-function)
     - [Usage in template](#usage-in-template)
     - [Output details](#output-details)
 
@@ -89,15 +90,17 @@ def controller(...):
 
 The argument here can either be a bool or a theme name which to use as default theme. It works very similar to the decorator as in a previously set `'theme'` key takes precedence, the argument provided will be used as default, if the `'theme'` key has not been set by the controller function (if the argument is `True` the default theme from settings will be used) and if `'theme_config'` has been previously set no changes at all are made.
 
+### Attach function
+
+Theme also provides a raw attach function called `theme_dc_obj`. Which takes takes an instance of `dyc.util.structures.DynamicContent` and a default theme to use as an argument and will compile theme information and attach context variables as described above to the `DynamicContent` instance.
+
+This is mostly intended to be used by other decorators and/or middleware that depend on the theme information or template variables.
+
 ## Assigning themes to views
 
 Inside a controller function that has been decorated with `@theme()` you can set the theme it should use by setting the `'theme'` key in the `config` dict of the `DynamicContent` instance.
 
 Alternatively/Additionally you can provide a `default_theme` to the `@theme()` decorator, which will automatically set the `'theme'` key of the `config` dict, provided it has not been set already.
-
-## theme as a dependency
-
-You can use the theme_config for your own decorator, middleware or whatever. Simply call `theming.theme_dc_obj` with the `DynamicContent` istance as single argument. This is equivalent to the function being previously decorated with `@theming.theme()`. `theme_dc_obj` is a lazy function, it won't compile any theme information again if the `DynamicContent.config` dict already as a key `'theme_config'`.
 
 # Breadcrumbs
 
@@ -138,6 +141,12 @@ from dyc.modules import theming
 def my_function(...):
     pass
 ```
+
+### Attach function
+
+Like theme breadcrumbs also provides a raw attach function called `attach_breadcrumbs`, which takes an instance of `dyc.util.structures.DynamicContent` as an argument and performs the breadcrumb attachment **if** and **only if** there were no breadcrumbs attached previously.
+
+This is mostly intended to be used by other decorators and/or middleware that depend on breadcrumbs.
 
 ## Usage in template
 
