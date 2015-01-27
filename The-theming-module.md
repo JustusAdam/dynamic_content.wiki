@@ -2,11 +2,24 @@
 
 # Index
 
+- [TLDR](#tldr)
+- [Package](#package)
+- [Theming with theming](#theming-with-theming)
+    - [Effect on context](#effect-on-context)
+    - [Effect on templates](#effect-on-templates)
+    - [Enable theming](#enable-theming)
+        - [Decorator](#decorator)
+        - [Middleware](#middleware)
+    - [Assigning themes to views](#assigning-themes-to-views)
+    - [theming as a dependency](#theming-as-a-dependency)
+- [Breadcrumbs](#breadcrumbs)
+
+
 # Package
 
 The module is called `theming` and can be found in the `dyc.modules` directory.
 
-# `theming.theme`
+# Theming with theming
 
 ## Effect on context
 
@@ -22,7 +35,7 @@ The `@theme` decorator does not directly influence the name of the view, however
 
 Since every theme defines its own classes etc. you should use one of the themes boilerplate templates when designing your own template.
 
-## Enabling theming
+## Enable theming
 
 ### Decorator
 
@@ -47,7 +60,7 @@ def controller(dc_obj):
 
 ### Middleware
 
-Alternative to using a decorator you can set the 'theme' option in the handler options.
+Alternative to using a decorator you can set the 'theme' option in the handler options. The `dyc.modules.theming.Middleware` will then take care of compiling the theme information.
 
 ```py
 @mvc.controller_function(
@@ -70,4 +83,4 @@ Alternatively/Additionally you can provide a `default_theme` to the `@theme()` d
 
 You can use the theme_config for your own decorator, middleware or whatever. Simply call `theming.theme_dc_obj` with the `DynamicContent` istance as single argument. This is equivalent to the function being previously decorated with `@theming.theme()`. `theme_dc_obj` is a lazy function, it won't compile any theme information again if the `DynamicContent.config` dict already as a key `'theme_config'`.
 
-# `theming.breadcrumbs`
+# Breadcrumbs
