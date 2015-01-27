@@ -1,12 +1,20 @@
 # Configuring modules
 
-... *documentation coming soon* ...
+1. Download the modules you like and
+    either
+    - place them in `dyc/modules` and add them to `settings.MODULES`
+    - import them in your own start script
 
 # Configuring Settings
 
 1. Define a database
+    by setting the DATABASE variable in `dyc.includes.settings`
+    1. Sqlite: `dyc.structures.SQLite(path_to_database)`
+    * MySQL: `dyc.structures.MySQL(user, autocommit, password, name, host)`
 
 # Starting the app
+
+## Write your own main script
 
 ```py
 from dyc.application import main
@@ -20,3 +28,11 @@ main.main()
 
 # BAM, there you go, up and running
 ```
+
+and run it with either `pypy3` or `python3`
+
+## Use the predefined main script
+
+invoke either
+- `pypy3 path_to_framework/dyc/application/main.py --some command_line --arguments true`
+- `python3 path_to_framework/dyc/application/main.py --some command_line --arguments true`
