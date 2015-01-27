@@ -24,6 +24,8 @@ Since every theme defines its own classes etc. you should use one of the themes 
 
 ## Enabling theming
 
+### Decorator
+
 As you may have guessed already, theming a view, like just about anything else, requires a decorator. The decorator is called `dyc.modules.theming.theme`.
 
 Full decorator signature:
@@ -42,6 +44,21 @@ The default_theme argument indicates which theme to attach if you don't attach a
 def controller(dc_obj):
     pass
 ```
+
+### Middleware
+
+Alternative to using a decorator you can set the 'theme' option in the handler options.
+
+```py
+@mvc.controller_function(
+    # ...
+    theme='my_theme_name'
+)
+def controller(...):
+    pass
+```
+
+The argument here can either be a bool or a theme name which to use as default theme. It works very similar to the decorator as in a previously set `'theme'` key takes precedence, the argument provided will be used as default, if the `'theme'` key has not been set by the controller function (if the argument is `True` the default theme from settings will be used) and if `'theme_config'` has been previously set no changes at all are made.
 
 ## Assigning themes to views
 
