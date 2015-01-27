@@ -36,3 +36,11 @@ and run it with either `pypy3` or `python3`
 invoke either
 - `pypy3 path_to_framework/dyc/application/main.py --some command_line --arguments true`
 - `python3 path_to_framework/dyc/application/main.py --some command_line --arguments true`
+
+## use the predefined bash script
+
+This method is the easiest and probably most convenient way of starting dynamic_content and mainly designed for topse who chose the cms distribution and dont want any code-level customisation.
+
+invoke `start.sh` in the dynamic_content root directory
+
+*please note: command line arguments are not yet propagated from the bash script to the application*
