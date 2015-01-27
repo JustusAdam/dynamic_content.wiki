@@ -23,8 +23,8 @@
     - [theme as a dependency](#theme-as-a-dependency)
 - [Breadcrumbs](#breadcrumbs)
     - [Enabling breadcrumbs](#enabling-breadcrumbs)
-        - [Decorator](#decorator2)
-        - [Middleware](#middleware2)
+        - [Decorator](#decorator-1)
+        - [Middleware](#middleware-1)
     - [Usage in template](#usage-in-template)
     - [Output details](#output-details)
 
