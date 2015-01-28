@@ -9,3 +9,5 @@ The goal is to create a fast and easily expandable, modular framework for every 
 As of now the Core framework and the basic modules are just about 316KB big (uncompressed) which leads to a running application with a memory usage of only about 14-19MB with python3 (and 80-100MB with pypy due to compiled code).
 
 100% Python 3.
+
+You can find the full documentation at [readthedocs.org](https://dynamic_content.readthedocs.org)
