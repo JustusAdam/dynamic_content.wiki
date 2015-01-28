@@ -10,4 +10,4 @@ As of now the Core framework and the basic modules are just about 316KB big (unc
 
 100% Python 3.
 
-You can find the full documentation at [readthedocs.org](https://dynamic_content.readthedocs.org)
+You can find the full documentation at [readthedocs.org](https://dynamic-content.readthedocs.org)
